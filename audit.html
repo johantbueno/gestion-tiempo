@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica #1: Auditoría de Tiempo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⏰ Práctica #1: Auditoría de Tiempo</h1>
+            <p class="subtitle">Registro detallado de tus actividades durante un día laboral</p>
+            <div class="instructor-info">
+                <p><strong>Instrucciones:</strong> Completa cada bloque de tiempo con las actividades realizadas.</p>
+                <p>✅ Sé honesto/a en el registro • 📊 Analiza patrones • 🎯 Identifica mejoras</p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>📝 Instrucciones Importantes:</h2>
+            <p>
+                <strong>1.</strong> Completa tus datos personales en la sección superior.<br>
+                <strong>2.</strong> Para cada bloque de 30 minutos (de 9:00 AM a 5:00 PM), registra:<br>
+                &nbsp;&nbsp;&nbsp;• La actividad específica realizada<br>
+                &nbsp;&nbsp;&nbsp;• Si estaba planificada o no<br>
+                &nbsp;&nbsp;&nbsp;• Si fue una interrupción<br>
+                &nbsp;&nbsp;&nbsp;• Su clasificación (Importante/Urgente)<br>
+                <strong>3.</strong> Al final, reflexiona sobre tus "ladrones de tiempo" y calcula porcentajes.<br>
+                <strong>4.</strong> ¡Sé honesto/a! El objetivo es identificar oportunidades de mejora.
+            </p>
+        </div>
+
+        <form id="auditForm" class="audit-form">
+            <!-- Datos del Estudiante -->
+            <div class="section">
+                <h3>👤 Datos del Estudiante</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombreEstudiante">Nombre Completo *</label>
+                        <input type="text" id="nombreEstudiante" name="nombreEstudiante" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cedula">Cédula</label>
+                        <input type="text" id="cedula" name="cedula" placeholder="Opcional">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fechaAuditoria">Fecha de la Auditoría *</label>
+                        <input type="date" id="fechaAuditoria" name="fechaAuditoria" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="institucion">Institución/Empresa</label>
+                        <input type="text" id="institucion" name="institucion" placeholder="Donde trabajas/estudias">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registro de Actividades -->
+            <div class="section">
+                <h3>📊 Registro de Actividades</h3>
+                <p class="hint">Completa cada bloque de tiempo con lo que realmente hiciste durante ese período.</p>
+                
+                <div class="activity-blocks" id="activityBlocks">
+                    <!-- Los bloques de actividades se generarán dinámicamente con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Análisis y Reflexión -->
+            <div class="section">
+                <h3>🤔 Análisis y Reflexión</h3>
+                
+                <div class="form-group">
+                    <label for="ladrones1">Ladrón de Tiempo #1</label>
+                    <input type="text" id="ladrones1" name="ladrones1" placeholder="Ej: Redes sociales, interrupciones, reuniones innecesarias...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ladrones2">Ladrón de Tiempo #2</label>
+                    <input type="text" id="ladrones2" name="ladrones2" placeholder="Ej: Procrastinación, falta de planificación...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ladrones3">Ladrón de Tiempo #3</label>
+                    <input type="text" id="ladrones3" name="ladrones3" placeholder="Ej: Multitarea innecesaria, perfectismo...">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="porcentajeImportante">% de tiempo en cosas IMPORTANTES</label>
+                        <input type="number" id="porcentajeImportante" name="porcentajeImportante" min="0" max="100" placeholder="Ej: 60">
+                        <span class="hint-text">Porcentaje de tu tiempo dedicado a tareas importantes</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="porcentajeUrgente">% de tiempo en cosas URGENTES</label>
+                        <input type="number" id="porcentajeUrgente" name="porcentajeUrgente" min="0" max="100" placeholder="Ej: 40">
+                        <span class="hint-text">Porcentaje de tu tiempo en tareas urgentes</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reflexion">Reflexión Final</label>
+                    <textarea id="reflexion" name="reflexion" placeholder="¿Qué aprendiste sobre tu uso del tiempo? ¿Qué cambiarías? ¿Cuál fue tu mayor distracción?"></textarea>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="form-actions">
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="btn-text">📤 Enviar Auditoría</span>
+                    <span class="btn-loader" style="display: none;">⏳ Enviando...</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="window.location.href='dashboard.html'">
+                    ← Volver al Dashboard
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Mensaje de Éxito -->
+    <div id="successMessage" class="success-message" style="display: none;">
+        <div class="success-content">
+            <span class="success-icon">🎉</span>
+            <h3>¡Auditoría Enviada Exitosamente!</h3>
+            <p>Tu auditoría de tiempo ha sido registrada. Los datos se han guardado correctamente.</p>
+            <button class="btn-secondary" onclick="window.location.href='dashboard.html'">
+                Volver al Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Función adicional para inicializar el formulario de auditoría
+        function initializeAuditForm() {
+            // Verificar autenticación
+            if (!AuthManager.requireAuth()) return;
+            
+            const user = AuthManager.getCurrentUser();
+            
+            // Pre-llenar el nombre del estudiante
+            const nombreInput = document.getElementById('nombreEstudiante');
+            if (nombreInput && user.name) {
+                nombreInput.value = user.name;
+            }
+        }
+
+        // Llamar a la inicialización cuando se cargue la página
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAuditForm();
+        });
+    </script>
+</body>
+</html>

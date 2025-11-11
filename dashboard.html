@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestión del Tiempo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn-logout {
+            padding: 8px 20px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .practice-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .practice-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .practice-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .practice-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn-practice {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-practice:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .progress-section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .progress-item:last-child {
+            border-bottom: none;
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .progress-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .progress-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .progress-status.not-started {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .practice-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">⏰ Gestión del Tiempo</div>
+        <div class="user-info">
+            <span class="user-name">👋 Hola, <span id="userName">Usuario</span></span>
+            <button class="btn-logout" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1>¡Bienvenido al Sistema de Prácticas!</h1>
+            <p>Aquí encontrarás las herramientas para mejorar tu gestión del tiempo y productividad personal.</p>
+        </div>
+
+        <div class="practice-grid">
+            <div class="practice-card">
+                <span class="practice-icon">📊</span>
+                <h3>Práctica #1: Auditoría de Tiempo</h3>
+                <p>Registra y analiza cómo utilizas tu tiempo durante el día. Identifica patrones y oportunidades de mejora.</p>
+                <button class="btn-practice" onclick="startPractice('audit')">Comenzar Auditoría</button>
+            </div>
+
+            <div class="practice-card">
+                <span class="practice-icon">🎯</span>
+                <h3>Práctica #2: Matriz de Eisenhower</h3>
+                <p>Clasifica tus tareas según su importancia y urgencia. Aprende a priorizar efectivamente.</p>
+                <button class="btn-practice" onclick="startPractice('eisenhower')">Usar Matriz</button>
+            </div>
+
+            <div class="practice-card">
+                <span class="practice-icon">📅</span>
+                <h3>Práctica #3: Plan de Semana</h3>
+                <p>Planifica tu semana con base en tus metas y prioridades. Incluye las "rocas" importantes.</p>
+                <button class="btn-practice" onclick="startPractice('weekly')">Planificar Semana</button>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>📈 Tu Progreso</h2>
+            <div id="progressContent">
+                <div class="progress-item">
+                    <span class="progress-label">Práctica #1: Auditoría de Tiempo</span>
+                    <span class="progress-status not-started" id="progress-audit">No iniciada</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Práctica #2: Matriz de Eisenhower</span>
+                    <span class="progress-status not-started" id="progress-eisenhower">No iniciada</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Práctica #3: Plan de Semana</span>
+                    <span class="progress-status not-started" id="progress-weekly">No iniciada</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Inicialización del dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+        });
+
+        function startPractice(type) {
+            // Redirigir a la práctica correspondiente
+            switch(type) {
+                case 'audit':
+                    window.location.href = 'audit.html';
+                    break;
+                case 'eisenhower':
+                    window.location.href = 'eisenhower.html';
+                    break;
+                case 'weekly':
+                    window.location.href = 'weekly.html';
+                    break;
+                default:
+                    alert('Práctica no disponible aún');
+            }
+        }
+
+        function loadProgress() {
+            const user = AuthManager.getCurrentUser();
+            if (!user) return;
+
+            // Cargar el progreso del usuario
+            const userData = StorageManager.getUserData(user.id);
+            if (!userData) return;
+
+            // Actualizar estados de progreso
+            if (userData.auditCompleted) {
+                document.getElementById('progress-audit').textContent = 'Completada';
+                document.getElementById('progress-audit').className = 'progress-status completed';
+            }
+            
+            if (userData.eisenhowerCompleted) {
+                document.getElementById('progress-eisenhower').textContent = 'Completada';
+                document.getElementById('progress-eisenhower').className = 'progress-status completed';
+            }
+            
+            if (userData.weeklyCompleted) {
+                document.getElementById('progress-weekly').textContent = 'Completada';
+                document.getElementById('progress-weekly').className = 'progress-status completed';
+            }
+        }
+    </script>
+</body>
+</html>

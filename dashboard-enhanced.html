@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Avanzado - Gestión del Tiempo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn-logout {
+            padding: 8px 20px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .quick-stat {
+            text-align: center;
+        }
+
+        .quick-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .quick-stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .progress-title {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .progress-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .practice-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .practice-progress {
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .progress-percentage {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: right;
+        }
+
+        .practice-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-not-started {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Practice Grid */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .practice-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .practice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .practice-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .practice-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .practice-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .practice-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .practice-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .practice-features li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .practice-features li::before {
+            content: '✅';
+            margin-right: 8px;
+        }
+
+        .btn-practice {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-practice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-practice:hover::before {
+            left: 100%;
+        }
+
+        .btn-practice:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-practice:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .analytics-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .analytics-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .analytics-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .analytics-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .analytics-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .analytics-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Forum Preview */
+        .forum-preview {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .forum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .forum-title {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .btn-forum {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-forum:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .forum-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .forum-post {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #10b981;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .post-time {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .post-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .post-excerpt {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Achievements Section */
+        .achievements-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card.unlocked {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.6;
+            filter: grayscale(100%);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .achievement-name {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .achievement-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .practice-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .quick-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideInUp 0.6s ease;
+        }
+
+        /* Badge Notification */
+        .badge-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .badge-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+        }
+
+        .badge-text h4 {
+            margin-bottom: 5px;
+        }
+
+        .badge-text p {
+            margin: 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            ⏰ Gestión del Tiempo
+        </div>
+        <div class="user-info">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span class="user-name">👋 Hola, <span id="userName">Usuario</span></span>
+            <button class="btn-logout" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section animate-in">
+            <h1>¡Bienvenido a tu Dashboard Personal!</h1>
+            <p>Monitorea tu progreso, participa en la comunidad y mejora tu gestión del tiempo</p>
+            
+            <div class="quick-stats">
+                <div class="quick-stat">
+                    <div class="quick-stat-value" id="totalPractices">3</div>
+                    <div class="quick-stat-label">Prácticas Disponibles</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-value" id="completedPractices">0</div>
+                    <div class="quick-stat-label">Completadas</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-value" id="totalScore">0</div>
+                    <div class="quick-stat-label">Puntos Ganados</div>
+                </div>
+                <div class="quick-stat">
+                    <div class="quick-stat-value" id="forumPosts">0</div>
+                    <div class="quick-stat-label">Posts en Foro</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section animate-in">
+            <div class="progress-header">
+                <h2 class="progress-title">📈 Tu Progreso</h2>
+                <div class="progress-summary">
+                    <span id="overallProgress">0%</span> completado
+                </div>
+            </div>
+            
+            <div class="progress-overview">
+                <div class="progress-card">
+                    <div class="practice-name">📊 Auditoría de Tiempo</div>
+                    <div class="practice-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="auditProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-percentage">0%</div>
+                    </div>
+                    <span class="practice-status status-not-started" id="auditStatus">No iniciada</span>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="practice-name">🎯 Matriz de Eisenhower</div>
+                    <div class="practice-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="eisenhowerProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-percentage">0%</div>
+                    </div>
+                    <span class="practice-status status-not-started" id="eisenhowerStatus">No iniciada</span>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="practice-name">📅 Plan de Semana</div>
+                    <div class="practice-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="weeklyProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-percentage">0%</div>
+                    </div>
+                    <span class="practice-status status-not-started" id="weeklyStatus">No iniciada</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Grid -->
+        <div class="practice-grid animate-in">
+            <div class="practice-card">
+                <span class="practice-icon">📊</span>
+                <h3>Práctica #1: Auditoría de Tiempo</h3>
+                <p>Registra y analiza cómo utilizas tu tiempo durante un día laboral completo. Identifica patrones, ladrones de tiempo y oportunidades de mejora.</p>
+                
+                <ul class="practice-features">
+                    <li>Registro detallado por bloques de 30 minutos</li>
+                    <li>Identificación de ladrones de tiempo</li>
+                    <li>Análisis de importancia vs urgencia</li>
+                    <li>Reflexión personal y metas de mejora</li>
+                </ul>
+                
+                <button class="btn-practice" onclick="startPractice('audit')" id="auditBtn">
+                    Comenzar Auditoría
+                </button>
+            </div>
+
+            <div class="practice-card">
+                <span class="practice-icon">🎯</span>
+                <h3>Práctica #2: Matriz de Eisenhower</h3>
+                <p>Aprende a clasificar tus tareas según su importancia y urgencia. Desarrolla estrategias efectivas de priorización y toma de decisiones.</p>
+                
+                <ul class="practice-features">
+                    <li>Clasificación de tareas en 4 cuadrantes</li>
+                    <li>Identificación de tu cuadrante dominante</li>
+                    <li>Strategias para cada tipo de tarea</li>
+                    <li>Plan de acción personalizado</li>
+                </ul>
+                
+                <button class="btn-practice" onclick="startPractice('eisenhower')" id="eisenhowerBtn" disabled>
+                    Próximamente
+                </button>
+            </div>
+
+            <div class="practice-card">
+                <span class="practice-icon">📅</span>
+                <h3>Práctica #3: Plan de Semana</h3>
+                <p>Planifica tu semana con base en tus metas y prioridades. Incluye las "rocas" importantes y establece un sistema de recompensas.</p>
+                
+                <ul class="practice-features">
+                    <li>Definición de metas semanales (rocas)</li>
+                    <li>Planificación de tiempo efectivo</li>
+                    <li>Identificación del "sapo" de la semana</li>
+                    <li>Sistema de recompensas y motivación</li>
+                </ul>
+                
+                <button class="btn-practice" onclick="startPractice('weekly')" id="weeklyBtn" disabled>
+                    Próximamente
+                </button>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="analytics-section animate-in">
+            <div class="analytics-header">
+                <h2>📊 Tus Estadísticas</h2>
+                <p>Monitorea tu rendimiento y mejora continua</p>
+            </div>
+            
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-icon">⏱️</div>
+                    <div class="analytics-value" id="timeManagement">85%</div>
+                    <div class="analytics-label">Gestión del Tiempo</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-icon">🎯</div>
+                    <div class="analytics-value" id="productivity">92%</div>
+                    <div class="analytics-label">Productividad</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-icon">📈</div>
+                    <div class="analytics-value" id="improvement">+15%</div>
+                    <div class="analytics-label">Mejora Semanal</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-icon">🏆</div>
+                    <div class="analytics-value" id="consistency">7</div>
+                    <div class="analytics-label">Días Consecutivos</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="progressChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Forum Preview -->
+        <div class="forum-preview animate-in">
+            <div class="forum-header">
+                <h2 class="forum-title">💬 Comunidad de Aprendizaje</h2>
+                <button class="btn-forum" onclick="goToForum()">Ver Foro Completo</button>
+            </div>
+            
+            <div class="forum-posts" id="forumPosts">
+                <div class="forum-post">
+                    <div class="post-meta">
+                        <span class="post-author">👤 María García</span>
+                        <span class="post-time">Hace 2 horas</span>
+                    </div>
+                    <div class="post-title">💡 Consejo: Cómo reducir las interrupciones</div>
+                    <div class="post-excerpt">He descubierto que usar auriculares y establecer horarios de "no molestar" ha reducido mis interrupciones en un 70%...</div>
+                </div>
+                
+                <div class="forum-post">
+                    <div class="post-meta">
+                        <span class="post-author">👤 Carlos Rodríguez</span>
+                        <span class="post-time">Hace 5 horas</span>
+                    </div>
+                    <div class="post-title">🎯 Mi experiencia con la Matriz de Eisenhower</div>
+                    <div class="post-excerpt">Después de usar la matriz durante una semana, me di cuenta que el 60% de mis tareas eran urgentes pero no importantes...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="achievements-section animate-in">
+            <div class="analytics-header">
+                <h2>🏆 Tus Logros</h2>
+                <p>Desbloquea badges mientras mejoras tu gestión del tiempo</p>
+            </div>
+            
+            <div class="achievements-grid" id="achievementsGrid">
+                <div class="achievement-card locked" data-achievement="first-audit">
+                    <div class="achievement-icon">🎯</div>
+                    <div class="achievement-name">Primera Auditoría</div>
+                    <div class="achievement-description">Completa tu primera auditoría de tiempo</div>
+                </div>
+                
+                <div class="achievement-card locked" data-achievement="consistent">
+                    <div class="achievement-icon">📅</div>
+                    <div class="achievement-name">Consistente</div>
+                    <div class="achievement-description">7 días seguidos de registros</div>
+                </div>
+                
+                <div class="achievement-card locked" data-achievement="improved">
+                    <div class="achievement-icon">📈</div>
+                    <div class="achievement-name">Mejora Identificada</div>
+                    <div class="achievement-description">Reduce tus ladrones de tiempo</div>
+                </div>
+                
+                <div class="achievement-card locked" data-achievement="helper">
+                    <div class="achievement-icon">🤝</div>
+                    <div class="achievement-name">Colaborador</div>
+                    <div class="achievement-description">Ayuda a otros estudiantes en el foro</div>
+                </div>
+                
+                <div class="achievement-card locked" data-achievement="excellent">
+                    <div class="achievement-icon">⭐</div>
+                    <div class="achievement-name">Excelente</div>
+                    <div class="achievement-description">Obtén una calificación superior a 9</div>
+                </div>
+                
+                <div class="achievement-card locked" data-achievement="master">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-name">Maestro del Tiempo</div>
+                    <div class="achievement-description">Completa todas las prácticas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="feedback-system.js"></script>
+    <script src="forum-system.js"></script>
+    <script>
+        // Sistema de dashboard mejorado
+        class DashboardSystem {
+            constructor() {
+                this.user = AuthManager.getCurrentUser();
+                this.achievements = JSON.parse(localStorage.getItem('userAchievements') || '[]');
+                this.progressChart = null;
+                this.init();
+            }
+
+            init() {
+                this.setupUserInterface();
+                this.loadUserProgress();
+                this.initializeChart();
+                this.checkAchievements();
+                this.loadForumPosts();
+            }
+
+            setupUserInterface() {
+                if (this.user) {
+                    document.getElementById('userName').textContent = this.user.name;
+                    document.getElementById('userAvatar').textContent = this.user.name.charAt(0).toUpperCase();
+                }
+
+                // Configurar botón de logout
+                document.getElementById('logoutBtn').addEventListener('click', AuthManager.logout);
+            }
+
+            loadUserProgress() {
+                const userData = StorageManager.getUserData(this.user.id);
+                
+                if (userData) {
+                    // Actualizar progreso de prácticas
+                    this.updatePracticeProgress('audit', userData.auditCompleted || false);
+                    this.updatePracticeProgress('eisenhower', userData.eisenhowerCompleted || false);
+                    this.updatePracticeProgress('weekly', userData.weeklyCompleted || false);
+                    
+                    // Calcular estadísticas
+                    this.calculateStats(userData);
+                }
+            }
+
+            updatePracticeProgress(practice, completed) {
+                const progressBar = document.getElementById(`${practice}Progress`);
+                const statusElement = document.getElementById(`${practice}Status`);
+                const button = document.getElementById(`${practice}Btn`);
+                
+                if (completed) {
+                    progressBar.style.width = '100%';
+                    progressBar.parentElement.nextElementSibling.textContent = '100%';
+                    statusElement.textContent = 'Completada';
+                    statusElement.className = 'practice-status status-completed';
+                    button.disabled = true;
+                    button.textContent = 'Completada ✓';
+                } else {
+                    progressBar.style.width = '0%';
+                    progressBar.parentElement.nextElementSibling.textContent = '0%';
+                    statusElement.textContent = 'No iniciada';
+                    statusElement.className = 'practice-status status-not-started';
+                }
+            }
+
+            calculateStats(userData) {
+                let completedCount = 0;
+                if (userData.auditCompleted) completedCount++;
+                if (userData.eisenhowerCompleted) completedCount++;
+                if (userData.weeklyCompleted) completedCount++;
+                
+                document.getElementById('completedPractices').textContent = completedCount;
+                document.getElementById('totalScore').textContent = completedCount * 100;
+                document.getElementById('overallProgress').textContent = Math.round((completedCount / 3) * 100) + '%';
+            }
+
+            initializeChart() {
+                const ctx = document.getElementById('progressChart').getContext('2d');
+                this.progressChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
+                        datasets: [{
+                            label: 'Productividad',
+                            data: [65, 72, 85, 92],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            tension: 0.4
+                        }, {
+                            label: 'Gestión del Tiempo',
+                            data: [58, 68, 78, 85],
+                            borderColor: '#764ba2',
+                            backgroundColor: 'rgba(118, 75, 162, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+
+            checkAchievements() {
+                const userData = StorageManager.getUserData(this.user.id);
+                
+                // Verificar logros
+                if (userData && userData.auditCompleted) {
+                    this.unlockAchievement('first-audit');
+                }
+                
+                // Verificar otros logros según el progreso
+                this.checkConsistencyAchievement();
+                this.checkImprovementAchievement();
+                this.checkMasterAchievement();
+            }
+
+            unlockAchievement(achievementId) {
+                if (!this.achievements.includes(achievementId)) {
+                    this.achievements.push(achievementId);
+                    localStorage.setItem('userAchievements', JSON.stringify(this.achievements));
+                    
+                    // Actualizar visualmente
+                    const achievementCard = document.querySelector(`[data-achievement="${achievementId}"]`);
+                    if (achievementCard) {
+                        achievementCard.classList.remove('locked');
+                        achievementCard.classList.add('unlocked');
+                    }
+                    
+                    // Mostrar notificación
+                    this.showAchievementNotification(achievementId);
+                }
+            }
+
+            showAchievementNotification(achievementId) {
+                const achievements = {
+                    'first-audit': { name: 'Primera Auditoría', description: '¡Has completado tu primera auditoría!' },
+                    'consistent': { name: 'Consistente', description: '¡7 días seguidos de registros!' },
+                    'improved': { name: 'Mejora Identificada', description: '¡Has reducido tus ladrones de tiempo!' },
+                    'helper': { name: 'Colaborador', description: '¡Has ayudado a otros estudiantes!' },
+                    'excellent': { name: 'Excelente', description: '¡Calificación superior a 9!' },
+                    'master': { name: 'Maestro del Tiempo', description: '¡Has completado todas las prácticas!' }
+                };
+
+                const achievement = achievements[achievementId];
+                if (achievement) {
+                    feedbackSystem.showBadgeNotification(achievement);
+                }
+            }
+
+            checkConsistencyAchievement() {
+                // Verificar si el usuario ha sido consistente
+                const submissions = StorageManager.getSubmissions();
+                const userSubmissions = submissions.filter(s => s.userId === this.user.id);
+                
+                if (userSubmissions.length >= 7) {
+                    this.unlockAchievement('consistent');
+                }
+            }
+
+            checkImprovementAchievement() {
+                // Verificar si ha mejorado (reducción de ladrones de tiempo)
+                const userData = StorageManager.getUserData(this.user.id);
+                if (userData && userData.improvementIdentified) {
+                    this.unlockAchievement('improved');
+                }
+            }
+
+            checkMasterAchievement() {
+                const userData = StorageManager.getUserData(this.user.id);
+                if (userData && userData.auditCompleted && userData.eisenhowerCompleted && userData.weeklyCompleted) {
+                    this.unlockAchievement('master');
+                }
+            }
+
+            loadForumPosts() {
+                // Cargar posts recientes del foro
+                const posts = forumSystem.posts.slice(0, 3);
+                const container = document.getElementById('forumPosts');
+                
+                container.innerHTML = posts.map(post => `
+                    <div class="forum-post">
+                        <div class="post-meta">
+                            <span class="post-author">👤 ${post.author}</span>
+                            <span class="post-time">${forumSystem.formatTime(post.createdAt)}</span>
+                        </div>
+                        <div class="post-title">${post.title}</div>
+                        <div class="post-excerpt">${post.content.substring(0, 100)}...</div>
+                    </div>
+                `).join('');
+            }
+
+            updateStats() {
+                // Actualizar estadísticas en tiempo real
+                const userData = StorageManager.getUserData(this.user.id);
+                
+                if (userData) {
+                    // Calcular y actualizar estadísticas
+                    const timeManagement = this.calculateTimeManagement(userData);
+                    const productivity = this.calculateProductivity(userData);
+                    const improvement = this.calculateImprovement(userData);
+                    const consistency = this.calculateConsistency(userData);
+                    
+                    document.getElementById('timeManagement').textContent = timeManagement + '%';
+                    document.getElementById('productivity').textContent = productivity + '%';
+                    document.getElementById('improvement').textContent = '+' + improvement + '%';
+                    document.getElementById('consistency').textContent = consistency;
+                }
+            }
+
+            calculateTimeManagement(userData) {
+                // Lógica simplificada para calcular gestión del tiempo
+                let score = 0;
+                if (userData.auditCompleted) score += 30;
+                if (userData.eisenhowerCompleted) score += 35;
+                if (userData.weeklyCompleted) score += 35;
+                return Math.min(score, 100);
+            }
+
+            calculateProductivity(userData) {
+                // Lógica simplificada para calcular productividad
+                return Math.min(85 + (userData.completedPractices || 0) * 5, 100);
+            }
+
+            calculateImprovement(userData) {
+                // Calcular mejora basada en el progreso
+                return userData.improvementRate || 15;
+            }
+
+            calculateConsistency(userData) {
+                // Calcular días consecutivos
+                return userData.consecutiveDays || 7;
+            }
+        }
+
+        // Funciones globales
+        function startPractice(type) {
+            switch(type) {
+                case 'audit':
+                    window.location.href = 'audit.html';
+                    break;
+                case 'eisenhower':
+                    alert('Práctica disponible próximamente');
+                    break;
+                case 'weekly':
+                    alert('Práctica disponible próximamente');
+                    break;
+                default:
+                    alert('Práctica no disponible');
+            }
+        }
+
+        function goToForum() {
+            // Redirigir al foro completo
+            alert('Foro completo disponible próximamente');
+        }
+
+        // Inicializar el sistema de dashboard
+        const dashboardSystem = new DashboardSystem();
+
+        // Actualizar estadísticas cada 30 segundos
+        setInterval(() => {
+            dashboardSystem.updateStats();
+        }, 30000);
+    </script>
+</body>
+</html>
